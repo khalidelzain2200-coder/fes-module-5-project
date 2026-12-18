@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Simplified Flix - search movies live from a public movie API, with sorting by title and year."
+    />
+    <title>Simplified Flix | Movie Search</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="./index.html" aria-label="Simplified Flix home">
+        <img
+          src="./assets/fes-logo.png"
+          alt="Simplified Flix logo"
+          class="logo__img"
+          width="36"
+          height="36"
+        />
+        <span class="logo__title"><span>Simplified</span> Flix</span>
+      </a>
+
+      <form class="search-form" id="searchForm" role="search">
+        <div class="search-form__group">
+          <label class="sr-only" for="searchInput">Search movies</label>
+          <input
+            class="search-form__input"
+            type="search"
+            id="searchInput"
+            name="q"
+            placeholder="Search movies..."
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <button class="search-form__button" type="submit" aria-label="Search">
+            <svg
+              class="search-form__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </nav>
+
+    <main class="main">
+      <header class="controls">
+        <p id="resultsInfo" class="results-info" aria-live="polite">
+          <span class="results-info__label">Showing:</span>
+          <span id="resultsQuery">Avengers</span>
+          <span id="resultsCount" class="results-info__count"></span>
+        </p>
+        <div class="sort">
+          <label for="sortSelect">Sort:</label>
+          <select id="sortSelect">
+            <option value="default">Default</option>
+            <option value="a-z">A - Z</option>
+            <option value="z-a">Z - A</option>
+            <option value="newest">Newest to Oldest</option>
+            <option value="oldest">Oldest to Newest</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Loading state -->
+      <div class="loader" id="loader" role="status" aria-live="polite" hidden>
+        <div class="loader__spinner" aria-hidden="true"></div>
+        <p class="loader__text" id="loaderText">Loading movies...</p>
+      </div>
+
+      <section class="results" aria-label="Search results">
+        <div class="movies-grid" id="moviesGrid">
+          <!-- Movie cards are rendered here by script.js -->
+        </div>
+
+        <!-- Empty / error state -->
+        <div class="state" id="stateMessage" role="status" hidden>
+          <div class="state__icon" id="stateIcon" aria-hidden="true">🎬</div>
+          <h2 class="state__title" id="stateTitle"></h2>
+          <p class="state__text" id="stateText"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Created for Frontend Simplified. Movie data from the public
+        <a href="https://www.stremio.com/" target="_blank" rel="noopener">Cinemeta</a>
+        API.
+      </p>
+    </footer>
+  </body>
+</html>
